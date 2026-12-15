@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/snkrdunk",
+  "description": "PHP client for Crawlora's hosted SNKRDUNK API. Access sneakers and trading cards, active and used listings, pricing charts, and sales history.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "snkrdunk",
+    "snkrdunk-api",
+    "snkrdunk-scraper",
+    "snkrdunk-data",
+    "snkrdunk-sneakers-trading-cards",
+    "snkrdunk-active-used-listings",
+    "snkrdunk-pricing-charts",
+    "snkrdunk-sales-history"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Snkrdunk\\": "php/src/Crawlora/Snkrdunk/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Snkrdunk\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=snkrdunk-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-snkrdunk",
+    "docs": "https://github.com/Crawlora-org/crawlora-snkrdunk/blob/main/php/README.md"
+  }
+}

@@ -1,0 +1,2677 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.Brand": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.BrandsResponse": {
+      "properties": {
+        "brands": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.Brand"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "q": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.Category"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "q": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.Category": {
+      "properties": {
+        "depth": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent_id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.ChartOption": {
+      "properties": {
+        "condition_key": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.ChartPoint": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "timestamp_ms": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.ChartRange": {
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "key": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.Condition": {
+      "properties": {
+        "jp_id": {
+          "type": "integer"
+        },
+        "jp_label": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.FacetValue": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.FiltersResponse": {
+      "properties": {
+        "chart_markets": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "chart_ranges": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.Condition"
+          },
+          "type": "array"
+        },
+        "currencies": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "graded_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "list_max_per_page": {
+          "type": "integer"
+        },
+        "listing_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "market_currencies": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "market_departments": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.MarketDepartment"
+          },
+          "type": "array"
+        },
+        "market_per_page": {
+          "type": "integer"
+        },
+        "product_markets": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "related_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "search_max_per_page": {
+          "type": "integer"
+        },
+        "search_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "search_stocks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sneaker_sale_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "suggest_max_limit": {
+          "type": "integer"
+        },
+        "trading_card_categories": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.TradingCardCategory"
+          },
+          "type": "array"
+        },
+        "trading_card_orders": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "used_sort_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "verified": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.JapanAsk": {
+      "properties": {
+        "extras": {
+          "type": "object"
+        },
+        "listing_count": {
+          "type": "integer"
+        },
+        "min_price": {
+          "type": "integer"
+        },
+        "size": {
+          "type": "string"
+        },
+        "variant_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.JapanMarket": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "sizes": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.JapanAsk"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.Listing": {
+      "properties": {
+        "average_shipping_days": {
+          "type": "integer"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "condition_key": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "is_new": {
+          "type": "boolean"
+        },
+        "is_sold": {
+          "type": "boolean"
+        },
+        "past_transactions": {
+          "type": "integer"
+        },
+        "price": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "ship_from": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "uid": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "used": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.ListingsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "listing_count": {
+          "type": "integer"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.Listing"
+          },
+          "type": "array"
+        },
+        "page_info": {
+          "$ref": "#/definitions/snkrdunk.PageInfo"
+        },
+        "product_code": {
+          "type": "string"
+        },
+        "product_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.MarketDepartment": {
+      "properties": {
+        "department": {
+          "type": "string"
+        },
+        "types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.MarketItem": {
+      "properties": {
+        "below_regular_price": {
+          "type": "boolean"
+        },
+        "code": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_new_release": {
+          "type": "boolean"
+        },
+        "listing_count": {
+          "type": "integer"
+        },
+        "listing_count_plus": {
+          "type": "boolean"
+        },
+        "min_price": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "min_price_format": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "offer_count": {
+          "type": "integer"
+        },
+        "offer_count_plus": {
+          "type": "boolean"
+        },
+        "product_number": {
+          "type": "string"
+        },
+        "released_at": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.MarketResponse": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "department": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.MarketItem"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.PageInfo": {
+      "properties": {
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "total_items": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.Price": {
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "is_from": {
+          "type": "boolean"
+        },
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.PriceChartResponse": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.ChartOption"
+          },
+          "type": "array"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.ChartPoint"
+          },
+          "type": "array"
+        },
+        "ranges": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.ChartRange"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.PriceOption": {
+      "properties": {
+        "condition_key": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "jp_size_id": {
+          "type": "integer"
+        },
+        "listing_count": {
+          "type": "integer"
+        },
+        "listing_count_plus": {
+          "type": "boolean"
+        },
+        "min_price": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "name": {
+          "type": "string"
+        },
+        "shipping_fee": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.PriceOptions": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "listing_count": {
+          "type": "integer"
+        },
+        "listing_count_plus": {
+          "type": "boolean"
+        },
+        "min_price": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.PriceOption"
+          },
+          "type": "array"
+        },
+        "shipping_fee": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "shipping_fee_discounted": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.Product": {
+      "properties": {
+        "apparel_id": {
+          "type": "integer"
+        },
+        "brands": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.ProductBrand"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.ProductCategory"
+          },
+          "type": "array"
+        },
+        "caution_note": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "department": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_new": {
+          "type": "boolean"
+        },
+        "japan_market": {
+          "$ref": "#/definitions/snkrdunk.JapanMarket"
+        },
+        "min_price": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "model": {
+          "$ref": "#/definitions/snkrdunk.ProductModel"
+        },
+        "name": {
+          "type": "string"
+        },
+        "price_options": {
+          "$ref": "#/definitions/snkrdunk.PriceOptions"
+        },
+        "product_number": {
+          "type": "string"
+        },
+        "released_at": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "variations": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.Variation"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.ProductBrand": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.ProductCategory": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "search_category_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.ProductModel": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.ProductResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/definitions/snkrdunk.Product"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.RelatedResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.TradingCard"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.Sale": {
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "condition_key": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "price": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "size": {
+          "type": "string"
+        },
+        "sold_date": {
+          "type": "string"
+        },
+        "sold_text": {
+          "type": "string"
+        },
+        "used": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.SalesHistoryResponse": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "min_price": {
+          "type": "number"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "sales": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.Sale"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.SearchFacets": {
+      "properties": {
+        "brands": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.FacetValue"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.FacetValue"
+          },
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.FacetValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.SearchProduct": {
+      "properties": {
+        "brand_id": {
+          "type": "string"
+        },
+        "category_id": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "department": {
+          "type": "string"
+        },
+        "display_size": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "is_new": {
+          "type": "boolean"
+        },
+        "is_sold": {
+          "type": "boolean"
+        },
+        "is_used": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "product_code": {
+          "type": "string"
+        },
+        "product_id": {
+          "type": "string"
+        },
+        "result_type": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.SearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "facets": {
+          "$ref": "#/definitions/snkrdunk.SearchFacets"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "page_info": {
+          "$ref": "#/definitions/snkrdunk.PageInfo"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.SearchProduct"
+          },
+          "type": "array"
+        },
+        "ranking_products": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.SearchProduct"
+          },
+          "type": "array"
+        },
+        "ranking_total": {
+          "type": "integer"
+        },
+        "related_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.SuggestResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "q": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.TradingCard": {
+      "properties": {
+        "below_regular_price": {
+          "type": "boolean"
+        },
+        "code": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "is_new_release": {
+          "type": "boolean"
+        },
+        "listing_count": {
+          "type": "integer"
+        },
+        "min_price": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "name": {
+          "type": "string"
+        },
+        "offer_count": {
+          "type": "integer"
+        },
+        "product_number": {
+          "type": "string"
+        },
+        "released_at": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.TradingCardCategory": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.TradingCardsResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.TradingCard"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.UsedListingDetail": {
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "condition_key": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "estimated_shipping_days": {
+          "type": "integer"
+        },
+        "extras": {
+          "type": "object"
+        },
+        "image_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_sold": {
+          "type": "boolean"
+        },
+        "listing_id": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "product_code": {
+          "type": "string"
+        },
+        "product_name": {
+          "type": "string"
+        },
+        "shipping_deadline_days": {
+          "type": "integer"
+        },
+        "size": {
+          "type": "string"
+        },
+        "storefront": {
+          "enum": [
+            "global",
+            "jp"
+          ],
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.UsedListingResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "listing": {
+          "$ref": "#/definitions/snkrdunk.UsedListingDetail"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.UsedTradingCard": {
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "is_new": {
+          "type": "boolean"
+        },
+        "is_sold": {
+          "type": "boolean"
+        },
+        "listing_id": {
+          "type": "integer"
+        },
+        "listing_uid": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/snkrdunk.Price"
+        },
+        "product_code": {
+          "type": "string"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "product_name": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.UsedTradingCardsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/snkrdunk.UsedTradingCard"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.Variation": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "department": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.brandsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.BrandsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.filtersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.FiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.listingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.ListingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.marketResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.MarketResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.priceChartResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.PriceChartResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.ProductResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.relatedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.RelatedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.salesHistoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.SalesHistoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.tradingCardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.TradingCardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.usedListingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.UsedListingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "snkrdunk.usedTradingCardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/snkrdunk.UsedTradingCardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/snkrdunk/brands": {
+      "get": {
+        "description": "Returns SNKRDUNK's brand list (1,163 brands on 2026-11-16, including trading-card brands such as pokemon, onepiece and bandai) with logo URLs. This is the complete value space of the search brand_ids and trading-card brand_id filters; q narrows the list by keyword.",
+        "operationId": "snkrdunk-brands",
+        "parameters": [
+          {
+            "description": "Optional keyword that narrows the brand list",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "pokemon"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.brandsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SNKRDUNK brands",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/categories": {
+      "get": {
+        "description": "Returns SNKRDUNK's search category tree (109 ids on 2026-11-16 across sneakers, apparel, bags, wallets, watches, trading cards, figures, accessories, games and footwear), each with its path, parent and depth. This is the complete value space of the search category_ids filter; q narrows the list by keyword.",
+        "operationId": "snkrdunk-categories",
+        "parameters": [
+          {
+            "description": "Optional keyword that narrows the category list",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "card"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SNKRDUNK search categories",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/filters": {
+      "get": {
+        "description": "Returns every accepted SNKRDUNK enum value: item conditions and grades (with their Japanese sales-chart ids), search sorts and stock modes, trading-card list tabs and orders, used-listing sorts, listing types, related-product types, price-chart ranges and markets, the display currencies SNKRDUNK can return, the market-feed departments with their feed types and accepted currencies, product markets, and the page-size limits. Category ids come from /snkrdunk/categories and brand ids from /snkrdunk/brands.",
+        "operationId": "snkrdunk-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.filtersResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SNKRDUNK filter values",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/market": {
+      "get": {
+        "description": "Returns one page of 12 rows from a SNKRDUNK English-storefront market feed: trending (hottest), selling under retail (underRetail), new drops (newDrop), price drops (priceDown), the release calendar (releaseCalendar) or all products (all). Sneakers carry all six feeds; streetwear carries hottest, newDrop, releaseCalendar and all; trading-cards carries only hottest (one fixed list of 24 rows, no currency, country or paging). Each row has the product code for /snkrdunk/product, name, lowest ask with its formatted price, listing and offer counts, thumbnail, release time and the new-release and below-retail flags. Department, feed and currency values come from /snkrdunk/filters (market_departments, market_currencies).",
+        "operationId": "snkrdunk-market",
+        "parameters": [
+          {
+            "description": "Department (default sneakers)",
+            "enum": [
+              "sneakers",
+              "streetwear",
+              "trading-cards"
+            ],
+            "in": "query",
+            "name": "department",
+            "type": "string"
+          },
+          {
+            "description": "Feed (default hottest); streetwear has no underRetail or priceDown",
+            "enum": [
+              "hottest",
+              "underRetail",
+              "newDrop",
+              "priceDown",
+              "releaseCalendar",
+              "all"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Price currency (default: the storefront region currency)",
+            "enum": [
+              "USD",
+              "JPY",
+              "SGD",
+              "AUD",
+              "NZD",
+              "HKD",
+              "KRW",
+              "THB",
+              "CAD"
+            ],
+            "in": "query",
+            "name": "currency",
+            "type": "string"
+          },
+          {
+            "description": "Two-letter destination country; adds that country's shipping to every price",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "Page number, 1-10000 (default 1); the feed is fixed at 12 rows per page",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.marketResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a SNKRDUNK sneaker or streetwear market feed",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/product": {
+      "get": {
+        "description": "Returns one SNKRDUNK product (trading card, box, sneaker or streetwear) by product code: name, product number, department, images, brands, model, categories, release date, lowest price, the per-condition (graded and raw card states) or per-size price table with listing counts and shipping fees, and the product's variations. For sneakers, market=jp adds the Japanese storefront's size-level new asks and listing counts in product.japan_market.",
+        "operationId": "snkrdunk-product",
+        "parameters": [
+          {
+            "description": "Product code from search or trading-card lists (SW---91103, a bare trading-card id such as 91103, or a sneaker style code such as IF7380-001)",
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "SW---91103"
+          },
+          {
+            "description": "Pricing market (default global); jp adds Japan-market new sneaker asks in JPY",
+            "enum": [
+              "global",
+              "jp"
+            ],
+            "in": "query",
+            "name": "market",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a SNKRDUNK product",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/product/listings": {
+      "get": {
+        "description": "Returns one page of a product's seller listings: type=used lists individually photographed used and graded copies (filter by condition, sort by latest or lowest price); type=new lists brand-new listings for one size or quantity (size_id from /snkrdunk/product price_options) with ship-from country and seller transaction count.",
+        "operationId": "snkrdunk-product-listings",
+        "parameters": [
+          {
+            "description": "Product code from /snkrdunk/search or /snkrdunk/product",
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "SW---91103"
+          },
+          {
+            "description": "Listing type (default used)",
+            "enum": [
+              "used",
+              "new"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Used-listing condition",
+            "enum": [
+              "like_new",
+              "minor_scratches",
+              "moderate_scratches",
+              "significant_damage",
+              "psa_10",
+              "psa_9",
+              "psa_8_below",
+              "bgs_10_black",
+              "bgs_10_gold",
+              "bgs_9_5",
+              "bgs_9_below",
+              "ars_10_plus",
+              "ars_10",
+              "ars_9",
+              "ars_8_below",
+              "other_grading_company"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string"
+          },
+          {
+            "description": "Size option id for type=new, from /snkrdunk/product price_options",
+            "in": "query",
+            "name": "size_id",
+            "type": "string",
+            "x-example": "171518991"
+          },
+          {
+            "description": "Used-listing sort (default latest)",
+            "enum": [
+              "latest",
+              "price_asc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Only used listings still for sale",
+            "in": "query",
+            "name": "on_sale_only",
+            "type": "boolean"
+          },
+          {
+            "description": "Page number, 1-10000 (default 1)",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, 1-100 (default 20)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.listingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a SNKRDUNK product's listings",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/product/price-chart": {
+      "get": {
+        "description": "Returns a sale-price chart in JPY from SNKRDUNK's Japanese storefront. Sneaker charts contain daily prices for the selected new or used market and return sneaker size options for either market.",
+        "operationId": "snkrdunk-price-chart",
+        "parameters": [
+          {
+            "description": "Trading-card or streetwear code (SW---<id>) or sneaker style code (e.g. DH3227-105)",
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "SW---91103"
+          },
+          {
+            "description": "Chart market (default used)",
+            "enum": [
+              "used",
+              "new"
+            ],
+            "in": "query",
+            "name": "market",
+            "type": "string"
+          },
+          {
+            "description": "Date range (default all)",
+            "enum": [
+              "all",
+              "oneWeek",
+              "oneMonth",
+              "threeMonths"
+            ],
+            "in": "query",
+            "name": "range",
+            "type": "string"
+          },
+          {
+            "description": "Condition series for market=used",
+            "enum": [
+              "like_new",
+              "minor_scratches",
+              "moderate_scratches",
+              "significant_damage",
+              "psa_10",
+              "psa_9",
+              "psa_8_below",
+              "bgs_10_black",
+              "bgs_10_gold",
+              "bgs_9_5",
+              "bgs_9_below",
+              "ars_10_plus",
+              "ars_10",
+              "ars_9",
+              "ars_8_below",
+              "other_grading_company",
+              "general_not_worn",
+              "general_nearly_unused",
+              "general_no_noticeable_scratches_or_stains",
+              "general_slightly_scratched_or_stains",
+              "general_some_scratches_and_stains",
+              "general_poor_overall_condition"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string"
+          },
+          {
+            "description": "An option ID from this chart; applies to either sneaker market or market=new for other products",
+            "in": "query",
+            "name": "size_id",
+            "type": "string",
+            "x-example": "5373136"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.priceChartResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a SNKRDUNK product's sale-price chart",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/product/related": {
+      "get": {
+        "description": "Returns the single cards included in a trading-card box or pack (type=single) or the boxes and packs related to a card or set (type=box), with each product's code, product number, lowest price and release date.",
+        "operationId": "snkrdunk-product-related",
+        "parameters": [
+          {
+            "description": "Trading-card product code",
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "SW---910479"
+          },
+          {
+            "description": "Related product type (default single)",
+            "enum": [
+              "single",
+              "box"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Page number, 1-10000 (default 1)",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, 1-100 (default 20)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.relatedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a SNKRDUNK trading card's related products",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/product/sales-history": {
+      "get": {
+        "description": "Returns completed sales in JPY. Trading cards and streetwear return a page of sales. For sneaker style codes, returns up to 20 recent sales without pagination. Choose sneaker size IDs from the price chart options.",
+        "operationId": "snkrdunk-sales-history",
+        "parameters": [
+          {
+            "description": "Trading-card or streetwear code (SW---<id>) or sneaker style code (e.g. DH3227-105)",
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "SW---91103"
+          },
+          {
+            "description": "Condition or grade",
+            "enum": [
+              "like_new",
+              "minor_scratches",
+              "moderate_scratches",
+              "significant_damage",
+              "psa_10",
+              "psa_9",
+              "psa_8_below",
+              "bgs_10_black",
+              "bgs_10_gold",
+              "bgs_9_5",
+              "bgs_9_below",
+              "ars_10_plus",
+              "ars_10",
+              "ars_9",
+              "ars_8_below",
+              "other_grading_company",
+              "new_unused",
+              "general_not_worn",
+              "general_nearly_unused",
+              "general_no_noticeable_scratches_or_stains",
+              "general_slightly_scratched_or_stains",
+              "general_some_scratches_and_stains",
+              "general_poor_overall_condition"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string"
+          },
+          {
+            "description": "jp_size_id from product price_options or sneaker size ID from price-chart options",
+            "in": "query",
+            "name": "size_id",
+            "type": "string",
+            "x-example": "5373136"
+          },
+          {
+            "description": "Page number, 1-10000 (default 1); sneakers only support page 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Sales per page for used sales, 1-100 (default 20); brand-new boxes always come 20 per page; sneakers support 1-20",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.salesHistoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a SNKRDUNK product's sales history",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/search": {
+      "get": {
+        "description": "Searches SNKRDUNK across trading cards, sneakers, streetwear and other departments and returns catalog products and used listings with prices, conditions and links, the top-ranked products, related keywords, the condition/category/brand facets for the result set, and page info. Prices are in the currency SNKRDUNK chooses for the request region.",
+        "operationId": "snkrdunk-search",
+        "parameters": [
+          {
+            "description": "Search keyword (English or Japanese); empty browses by filters",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "charizard"
+          },
+          {
+            "description": "Comma-separated brand ids from /snkrdunk/brands",
+            "in": "query",
+            "name": "brand_ids",
+            "type": "string",
+            "x-example": "pokemon"
+          },
+          {
+            "description": "Comma-separated category ids from /snkrdunk/categories",
+            "in": "query",
+            "name": "category_ids",
+            "type": "string",
+            "x-example": "6/33"
+          },
+          {
+            "description": "Comma-separated condition keys: brand_new (non-card departments), brand_new_sealed, like_new, minor_scratches, moderate_scratches, significant_damage, psa_10, psa_9, psa_8_below, bgs_10_black, bgs_10_gold, bgs_9_5, bgs_9_below, ars_10_plus, ars_10, ars_9, ars_8_below, other_grading_company",
+            "in": "query",
+            "name": "conditions",
+            "type": "string",
+            "x-example": "psa_10"
+          },
+          {
+            "description": "Stock filter (default any)",
+            "enum": [
+              "any",
+              "in_stock"
+            ],
+            "in": "query",
+            "name": "stock",
+            "type": "string"
+          },
+          {
+            "description": "Sort (default relevance)",
+            "enum": [
+              "default",
+              "conversion",
+              "registered_at",
+              "launched_at",
+              "favorite_count"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Page number, 1-10000 (default 1)",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, 1-100 (default 20)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search SNKRDUNK products and listings",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/suggest": {
+      "get": {
+        "description": "Returns the keyword suggestions SNKRDUNK's search box offers for a partial query.",
+        "operationId": "snkrdunk-suggest",
+        "parameters": [
+          {
+            "description": "Partial search keyword",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "chari"
+          },
+          {
+            "description": "Number of suggestions, 1-20 (default 10)",
+            "in": "query",
+            "maximum": 20,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get SNKRDUNK search suggestions",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/trading-cards": {
+      "get": {
+        "description": "Returns one page of a trading-card brand's catalog (single cards, boxes and packs, or both) with each product's code, product number, lowest asking price, listing and offer counts and release date.",
+        "operationId": "snkrdunk-trading-cards",
+        "parameters": [
+          {
+            "description": "Brand id from /snkrdunk/brands",
+            "in": "query",
+            "name": "brand_id",
+            "required": true,
+            "type": "string",
+            "x-example": "pokemon"
+          },
+          {
+            "description": "Tab: 25 single cards (default), 14 boxes and packs, 0 both",
+            "enum": [
+              "0",
+              "14",
+              "25"
+            ],
+            "in": "query",
+            "name": "category_id",
+            "type": "string"
+          },
+          {
+            "description": "Order (default popular)",
+            "enum": [
+              "popular",
+              "release"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string"
+          },
+          {
+            "description": "Page number, 1-10000 (default 1)",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, 1-100 (default 20)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.tradingCardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a brand's SNKRDUNK trading cards",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/trading-cards/used": {
+      "get": {
+        "description": "Returns one page of a trading-card brand's individually listed (used or graded) cards with listing id, product code, price, condition and sold state.",
+        "operationId": "snkrdunk-trading-cards-used",
+        "parameters": [
+          {
+            "description": "Brand id from /snkrdunk/brands",
+            "in": "query",
+            "name": "brand_id",
+            "required": true,
+            "type": "string",
+            "x-example": "pokemon"
+          },
+          {
+            "description": "Tab: 25 single cards (default), 14 boxes and packs, 0 both",
+            "enum": [
+              "0",
+              "14",
+              "25"
+            ],
+            "in": "query",
+            "name": "category_id",
+            "type": "string"
+          },
+          {
+            "description": "Sort (default latest)",
+            "enum": [
+              "latest",
+              "price_asc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Only listings still for sale",
+            "in": "query",
+            "name": "on_sale_only",
+            "type": "boolean"
+          },
+          {
+            "description": "Page number, 1-10000 (default 1)",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, 1-100 (default 20)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.usedTradingCardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a brand's used SNKRDUNK trading-card listings",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    },
+    "/snkrdunk/used-listing": {
+      "get": {
+        "description": "Returns an individual used or graded listing with asking price, condition, photos, public description, and sold state. Supply exactly one Global listing UID or public listing URL. Numeric Japanese listings require the full URL.",
+        "operationId": "snkrdunk-used-listing",
+        "parameters": [
+          {
+            "description": "Global used-listing UID from a used listing response",
+            "in": "query",
+            "name": "listing_id",
+            "type": "string",
+            "x-example": "01M9Q08WNRK588AMP4D616A4HC"
+          },
+          {
+            "description": "Full public SNKRDUNK used-listing URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://snkrdunk.com/products/DH3227-105/used/54356362"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/snkrdunk.usedListingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a SNKRDUNK used listing",
+        "tags": [
+          "snkrdunk"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "snkrdunk"
+    }
+  ]
+}

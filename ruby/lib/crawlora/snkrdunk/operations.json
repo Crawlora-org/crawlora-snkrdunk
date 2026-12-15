@@ -1,0 +1,1238 @@
+{
+  "platform": "snkrdunk",
+  "operationCount": 14,
+  "operationIds": [
+    "snkrdunk-brands",
+    "snkrdunk-categories",
+    "snkrdunk-filters",
+    "snkrdunk-market",
+    "snkrdunk-price-chart",
+    "snkrdunk-product",
+    "snkrdunk-product-listings",
+    "snkrdunk-product-related",
+    "snkrdunk-sales-history",
+    "snkrdunk-search",
+    "snkrdunk-suggest",
+    "snkrdunk-trading-cards",
+    "snkrdunk-trading-cards-used",
+    "snkrdunk-used-listing"
+  ],
+  "methods": {
+    "brands": "snkrdunk-brands",
+    "categories": "snkrdunk-categories",
+    "filters": "snkrdunk-filters",
+    "market": "snkrdunk-market",
+    "product": "snkrdunk-product",
+    "product_listings": "snkrdunk-product-listings",
+    "price_chart": "snkrdunk-price-chart",
+    "product_related": "snkrdunk-product-related",
+    "sales_history": "snkrdunk-sales-history",
+    "search": "snkrdunk-search",
+    "suggest": "snkrdunk-suggest",
+    "trading_cards": "snkrdunk-trading-cards",
+    "trading_cards_used": "snkrdunk-trading-cards-used",
+    "used_listing": "snkrdunk-used-listing"
+  },
+  "operations": {
+    "snkrdunk-brands": {
+      "id": "snkrdunk-brands",
+      "method": "GET",
+      "path": "/snkrdunk/brands",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Optional keyword that narrows the brand list",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "pokemon"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-categories": {
+      "id": "snkrdunk-categories",
+      "method": "GET",
+      "path": "/snkrdunk/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Optional keyword that narrows the category list",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "card"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-filters": {
+      "id": "snkrdunk-filters",
+      "method": "GET",
+      "path": "/snkrdunk/filters",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-market": {
+      "id": "snkrdunk-market",
+      "method": "GET",
+      "path": "/snkrdunk/market",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "department",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sneakers",
+            "streetwear",
+            "trading-cards"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "hottest",
+            "underRetail",
+            "newDrop",
+            "priceDown",
+            "releaseCalendar",
+            "all"
+          ]
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "USD",
+            "JPY",
+            "SGD",
+            "AUD",
+            "NZD",
+            "HKD",
+            "KRW",
+            "THB",
+            "CAD"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Department (default sneakers)",
+          "enum": [
+            "sneakers",
+            "streetwear",
+            "trading-cards"
+          ],
+          "in": "query",
+          "name": "department",
+          "type": "string"
+        },
+        {
+          "description": "Feed (default hottest); streetwear has no underRetail or priceDown",
+          "enum": [
+            "hottest",
+            "underRetail",
+            "newDrop",
+            "priceDown",
+            "releaseCalendar",
+            "all"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Price currency (default: the storefront region currency)",
+          "enum": [
+            "USD",
+            "JPY",
+            "SGD",
+            "AUD",
+            "NZD",
+            "HKD",
+            "KRW",
+            "THB",
+            "CAD"
+          ],
+          "in": "query",
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "description": "Two-letter destination country; adds that country's shipping to every price",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "description": "Page number, 1-10000 (default 1); the feed is fixed at 12 rows per page",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-product": {
+      "id": "snkrdunk-product",
+      "method": "GET",
+      "path": "/snkrdunk/product",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "code",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "market",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "global",
+            "jp"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product code from search or trading-card lists (SW---91103, a bare trading-card id such as 91103, or a sneaker style code such as IF7380-001)",
+          "in": "query",
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "x-example": "SW---91103"
+        },
+        {
+          "description": "Pricing market (default global); jp adds Japan-market new sneaker asks in JPY",
+          "enum": [
+            "global",
+            "jp"
+          ],
+          "in": "query",
+          "name": "market",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-product-listings": {
+      "id": "snkrdunk-product-listings",
+      "method": "GET",
+      "path": "/snkrdunk/product/listings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "code",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "used",
+            "new"
+          ]
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "like_new",
+            "minor_scratches",
+            "moderate_scratches",
+            "significant_damage",
+            "psa_10",
+            "psa_9",
+            "psa_8_below",
+            "bgs_10_black",
+            "bgs_10_gold",
+            "bgs_9_5",
+            "bgs_9_below",
+            "ars_10_plus",
+            "ars_10",
+            "ars_9",
+            "ars_8_below",
+            "other_grading_company"
+          ]
+        },
+        {
+          "name": "size_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "latest",
+            "price_asc"
+          ]
+        },
+        {
+          "name": "on_sale_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product code from /snkrdunk/search or /snkrdunk/product",
+          "in": "query",
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "x-example": "SW---91103"
+        },
+        {
+          "description": "Listing type (default used)",
+          "enum": [
+            "used",
+            "new"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Used-listing condition",
+          "enum": [
+            "like_new",
+            "minor_scratches",
+            "moderate_scratches",
+            "significant_damage",
+            "psa_10",
+            "psa_9",
+            "psa_8_below",
+            "bgs_10_black",
+            "bgs_10_gold",
+            "bgs_9_5",
+            "bgs_9_below",
+            "ars_10_plus",
+            "ars_10",
+            "ars_9",
+            "ars_8_below",
+            "other_grading_company"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string"
+        },
+        {
+          "description": "Size option id for type=new, from /snkrdunk/product price_options",
+          "in": "query",
+          "name": "size_id",
+          "type": "string",
+          "x-example": "171518991"
+        },
+        {
+          "description": "Used-listing sort (default latest)",
+          "enum": [
+            "latest",
+            "price_asc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Only used listings still for sale",
+          "in": "query",
+          "name": "on_sale_only",
+          "type": "boolean"
+        },
+        {
+          "description": "Page number, 1-10000 (default 1)",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Results per page, 1-100 (default 20)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-price-chart": {
+      "id": "snkrdunk-price-chart",
+      "method": "GET",
+      "path": "/snkrdunk/product/price-chart",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "code",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "market",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "used",
+            "new"
+          ]
+        },
+        {
+          "name": "range",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "oneWeek",
+            "oneMonth",
+            "threeMonths"
+          ]
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "like_new",
+            "minor_scratches",
+            "moderate_scratches",
+            "significant_damage",
+            "psa_10",
+            "psa_9",
+            "psa_8_below",
+            "bgs_10_black",
+            "bgs_10_gold",
+            "bgs_9_5",
+            "bgs_9_below",
+            "ars_10_plus",
+            "ars_10",
+            "ars_9",
+            "ars_8_below",
+            "other_grading_company",
+            "general_not_worn",
+            "general_nearly_unused",
+            "general_no_noticeable_scratches_or_stains",
+            "general_slightly_scratched_or_stains",
+            "general_some_scratches_and_stains",
+            "general_poor_overall_condition"
+          ]
+        },
+        {
+          "name": "size_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trading-card or streetwear code (SW---<id>) or sneaker style code (e.g. DH3227-105)",
+          "in": "query",
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "x-example": "SW---91103"
+        },
+        {
+          "description": "Chart market (default used)",
+          "enum": [
+            "used",
+            "new"
+          ],
+          "in": "query",
+          "name": "market",
+          "type": "string"
+        },
+        {
+          "description": "Date range (default all)",
+          "enum": [
+            "all",
+            "oneWeek",
+            "oneMonth",
+            "threeMonths"
+          ],
+          "in": "query",
+          "name": "range",
+          "type": "string"
+        },
+        {
+          "description": "Condition series for market=used",
+          "enum": [
+            "like_new",
+            "minor_scratches",
+            "moderate_scratches",
+            "significant_damage",
+            "psa_10",
+            "psa_9",
+            "psa_8_below",
+            "bgs_10_black",
+            "bgs_10_gold",
+            "bgs_9_5",
+            "bgs_9_below",
+            "ars_10_plus",
+            "ars_10",
+            "ars_9",
+            "ars_8_below",
+            "other_grading_company",
+            "general_not_worn",
+            "general_nearly_unused",
+            "general_no_noticeable_scratches_or_stains",
+            "general_slightly_scratched_or_stains",
+            "general_some_scratches_and_stains",
+            "general_poor_overall_condition"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string"
+        },
+        {
+          "description": "An option ID from this chart; applies to either sneaker market or market=new for other products",
+          "in": "query",
+          "name": "size_id",
+          "type": "string",
+          "x-example": "5373136"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-product-related": {
+      "id": "snkrdunk-product-related",
+      "method": "GET",
+      "path": "/snkrdunk/product/related",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "code",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "single",
+            "box"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trading-card product code",
+          "in": "query",
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "x-example": "SW---910479"
+        },
+        {
+          "description": "Related product type (default single)",
+          "enum": [
+            "single",
+            "box"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Page number, 1-10000 (default 1)",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Results per page, 1-100 (default 20)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-sales-history": {
+      "id": "snkrdunk-sales-history",
+      "method": "GET",
+      "path": "/snkrdunk/product/sales-history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "code",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "like_new",
+            "minor_scratches",
+            "moderate_scratches",
+            "significant_damage",
+            "psa_10",
+            "psa_9",
+            "psa_8_below",
+            "bgs_10_black",
+            "bgs_10_gold",
+            "bgs_9_5",
+            "bgs_9_below",
+            "ars_10_plus",
+            "ars_10",
+            "ars_9",
+            "ars_8_below",
+            "other_grading_company",
+            "new_unused",
+            "general_not_worn",
+            "general_nearly_unused",
+            "general_no_noticeable_scratches_or_stains",
+            "general_slightly_scratched_or_stains",
+            "general_some_scratches_and_stains",
+            "general_poor_overall_condition"
+          ]
+        },
+        {
+          "name": "size_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trading-card or streetwear code (SW---<id>) or sneaker style code (e.g. DH3227-105)",
+          "in": "query",
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "x-example": "SW---91103"
+        },
+        {
+          "description": "Condition or grade",
+          "enum": [
+            "like_new",
+            "minor_scratches",
+            "moderate_scratches",
+            "significant_damage",
+            "psa_10",
+            "psa_9",
+            "psa_8_below",
+            "bgs_10_black",
+            "bgs_10_gold",
+            "bgs_9_5",
+            "bgs_9_below",
+            "ars_10_plus",
+            "ars_10",
+            "ars_9",
+            "ars_8_below",
+            "other_grading_company",
+            "new_unused",
+            "general_not_worn",
+            "general_nearly_unused",
+            "general_no_noticeable_scratches_or_stains",
+            "general_slightly_scratched_or_stains",
+            "general_some_scratches_and_stains",
+            "general_poor_overall_condition"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string"
+        },
+        {
+          "description": "jp_size_id from product price_options or sneaker size ID from price-chart options",
+          "in": "query",
+          "name": "size_id",
+          "type": "string",
+          "x-example": "5373136"
+        },
+        {
+          "description": "Page number, 1-10000 (default 1); sneakers only support page 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Sales per page for used sales, 1-100 (default 20); brand-new boxes always come 20 per page; sneakers support 1-20",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-search": {
+      "id": "snkrdunk-search",
+      "method": "GET",
+      "path": "/snkrdunk/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "brand_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "conditions",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "stock",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "any",
+            "in_stock"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "default",
+            "conversion",
+            "registered_at",
+            "launched_at",
+            "favorite_count"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search keyword (English or Japanese); empty browses by filters",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "charizard"
+        },
+        {
+          "description": "Comma-separated brand ids from /snkrdunk/brands",
+          "in": "query",
+          "name": "brand_ids",
+          "type": "string",
+          "x-example": "pokemon"
+        },
+        {
+          "description": "Comma-separated category ids from /snkrdunk/categories",
+          "in": "query",
+          "name": "category_ids",
+          "type": "string",
+          "x-example": "6/33"
+        },
+        {
+          "description": "Comma-separated condition keys: brand_new (non-card departments), brand_new_sealed, like_new, minor_scratches, moderate_scratches, significant_damage, psa_10, psa_9, psa_8_below, bgs_10_black, bgs_10_gold, bgs_9_5, bgs_9_below, ars_10_plus, ars_10, ars_9, ars_8_below, other_grading_company",
+          "in": "query",
+          "name": "conditions",
+          "type": "string",
+          "x-example": "psa_10"
+        },
+        {
+          "description": "Stock filter (default any)",
+          "enum": [
+            "any",
+            "in_stock"
+          ],
+          "in": "query",
+          "name": "stock",
+          "type": "string"
+        },
+        {
+          "description": "Sort (default relevance)",
+          "enum": [
+            "default",
+            "conversion",
+            "registered_at",
+            "launched_at",
+            "favorite_count"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Page number, 1-10000 (default 1)",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Results per page, 1-100 (default 20)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-suggest": {
+      "id": "snkrdunk-suggest",
+      "method": "GET",
+      "path": "/snkrdunk/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial search keyword",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "chari"
+        },
+        {
+          "description": "Number of suggestions, 1-20 (default 10)",
+          "in": "query",
+          "maximum": 20,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-trading-cards": {
+      "id": "snkrdunk-trading-cards",
+      "method": "GET",
+      "path": "/snkrdunk/trading-cards",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "brand_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "0",
+            "14",
+            "25"
+          ]
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "popular",
+            "release"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Brand id from /snkrdunk/brands",
+          "in": "query",
+          "name": "brand_id",
+          "required": true,
+          "type": "string",
+          "x-example": "pokemon"
+        },
+        {
+          "description": "Tab: 25 single cards (default), 14 boxes and packs, 0 both",
+          "enum": [
+            "0",
+            "14",
+            "25"
+          ],
+          "in": "query",
+          "name": "category_id",
+          "type": "string"
+        },
+        {
+          "description": "Order (default popular)",
+          "enum": [
+            "popular",
+            "release"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string"
+        },
+        {
+          "description": "Page number, 1-10000 (default 1)",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Results per page, 1-100 (default 20)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-trading-cards-used": {
+      "id": "snkrdunk-trading-cards-used",
+      "method": "GET",
+      "path": "/snkrdunk/trading-cards/used",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "brand_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "0",
+            "14",
+            "25"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "latest",
+            "price_asc"
+          ]
+        },
+        {
+          "name": "on_sale_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Brand id from /snkrdunk/brands",
+          "in": "query",
+          "name": "brand_id",
+          "required": true,
+          "type": "string",
+          "x-example": "pokemon"
+        },
+        {
+          "description": "Tab: 25 single cards (default), 14 boxes and packs, 0 both",
+          "enum": [
+            "0",
+            "14",
+            "25"
+          ],
+          "in": "query",
+          "name": "category_id",
+          "type": "string"
+        },
+        {
+          "description": "Sort (default latest)",
+          "enum": [
+            "latest",
+            "price_asc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Only listings still for sale",
+          "in": "query",
+          "name": "on_sale_only",
+          "type": "boolean"
+        },
+        {
+          "description": "Page number, 1-10000 (default 1)",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Results per page, 1-100 (default 20)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "snkrdunk-used-listing": {
+      "id": "snkrdunk-used-listing",
+      "method": "GET",
+      "path": "/snkrdunk/used-listing",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "listing_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Global used-listing UID from a used listing response",
+          "in": "query",
+          "name": "listing_id",
+          "type": "string",
+          "x-example": "01M9Q08WNRK588AMP4D616A4HC"
+        },
+        {
+          "description": "Full public SNKRDUNK used-listing URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://snkrdunk.com/products/DH3227-105/used/54356362"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
